@@ -15,7 +15,7 @@ export const tenantsTable = pgTable("tenants", {
   telephonyType: text("telephony_type").notNull().default("TWILIO"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
-});
+}, t => [uniqueIndex("tenants_id_owner_unique").on(t.id,t.ownerId)]);
 
 export const tenantUsersTable = pgTable("tenant_users", {
   id: serial("id").primaryKey(),

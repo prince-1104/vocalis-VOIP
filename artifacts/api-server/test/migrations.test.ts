@@ -97,7 +97,7 @@ function fakeCatalog(options: { history: number[] | null; dropColumn?: string; f
         return { rows };
       }
       if (text.includes("pg_constraint")) return { rows: Array.from({ length: 9 }, (_, i) => ({ conname: ["usage_ledger_status_check", "usage_ledger_measurement_check", "usage_ledger_category_check", "usage_ledger_entry_type_check", "usage_ledger_currency_check", "usage_ledger_priced_check", "budget_reservations_status_check", "budget_reservations_amount_check", "tenant_budget_periods_reserved_check"][i] })) };
-      if (text.includes("pg_trigger")) return { rows: [{ tgname: "billing_rate_cards_no_update" }] };
+      if (text.includes("pg_trigger")) return { rows: ["billing_rate_cards_no_update", "messaging_campaigns_state_guard", "messaging_recipients_state_guard", "messaging_consent_suppression"].map(tgname => ({tgname})) };
       return { rows: [{ "?column?": 1 }] };
     },
   };
@@ -111,7 +111,7 @@ test("Schema inspection classifies history and objects without reading migration
   assert.equal((await inspectSchema(fakeCatalog({ history: null }))).status, "not_initialized");
   const pending = await inspectSchema(fakeCatalog({ history: all.slice(0, 9), dropColumn: "tenants.telephony_type" }));
   assert.equal(pending.status, "migrations_pending");
-  assert.deepEqual(pending.pending, ["0009_schema_reconciliation", "0010_vobiz_sip_configuration", "0011_livekit_sessions"]);
+  assert.deepEqual(pending.pending, ["0009_schema_reconciliation", "0010_vobiz_sip_configuration", "0011_livekit_sessions", "0012_messaging_foundation"]);
   assert.ok(pending.missing.includes("column tenants.telephony_type"));
   const incomplete = await inspectSchema(fakeCatalog({ history: all, dropColumn: "usage_ledger.currency" }));
   assert.equal(incomplete.status, "schema_incomplete");

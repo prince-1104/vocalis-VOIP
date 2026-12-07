@@ -1,3 +1,4 @@
+import { messagingRouter } from "./messaging/router";
 import express, { type Express } from "express";
 import { logger } from "./lib/logger";
 import { installHttpSecurity } from "./lib/security-headers";
@@ -54,6 +55,7 @@ app.use("/api", widgetRouter);
 app.use("/api", crmRouter);            // CRM routes use their own API-key auth
 
 app.use("/api", resolveUser);
+app.use("/api/messaging", messagingRouter);
 app.use("/api", livekitRoutes.preview);
 app.use("/api", createMetricsRouter());
 app.use("/api", createVobizSipRouter());
