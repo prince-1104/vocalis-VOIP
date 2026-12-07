@@ -26,6 +26,7 @@ export const MIGRATION_JOURNAL: readonly { tag: string; when: number }[] = [
   { tag: "0009_schema_reconciliation", when: 1792686113229 },
   { tag: "0010_vobiz_sip_configuration", when: 1792692703968 },
   { tag: "0011_livekit_sessions", when: 1792719372673 },
+  { tag: "0012_messaging_foundation", when: 1796628856760 },
 ];
 
 // Drizzle's migrator bookkeeping (drizzle-orm defaults).
@@ -54,6 +55,14 @@ const AFTER_BASELINE = [
   "livekit_sessions.*",
   "livekit_operations.*",
   "livekit_trunks.*",
+  "messaging_accounts.*",
+  "contact_consents.*",
+  "message_templates.*",
+  "messaging_campaigns.*",
+  "messaging_recipients.*",
+  "message_attempts.*",
+  "message_events.*",
+  "message_outbox.*",
 ];
 
 // Integrity rules that exist only in migration SQL (the TypeScript schema cannot express them).
@@ -68,7 +77,7 @@ const REQUIRED_CONSTRAINTS = [
   "budget_reservations_amount_check",
   "tenant_budget_periods_reserved_check",
 ];
-const REQUIRED_TRIGGERS = ["billing_rate_cards_no_update"];
+const REQUIRED_TRIGGERS = ["billing_rate_cards_no_update", "messaging_campaigns_state_guard", "messaging_recipients_state_guard", "messaging_consent_suppression"];
 
 export interface Queryable {
   query(text: string, values?: unknown[]): Promise<{ rows: any[] }>;

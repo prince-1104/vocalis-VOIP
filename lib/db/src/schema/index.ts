@@ -20,3 +20,4 @@ export * from "./call-suppressions";
 export * from "./billing";
 export * from "./vobiz-sip";
 export * from "./livekit";
+export * from "./messaging";

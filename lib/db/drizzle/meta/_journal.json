@@ -85,6 +85,13 @@
       "when": 1792719372673,
       "tag": "0011_livekit_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796628856760,
+      "tag": "0012_messaging_foundation",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { messagingConfig } from "./messaging/config";
 import app, { startBackgroundWorkers } from "./app";
 import { logger } from "./lib/logger";
 import { createServer } from "http";
@@ -30,6 +31,7 @@ if (Number.isNaN(port) || port <= 0) {
 // Stored tenant credentials cannot be read or written without a valid key;
 // refuse to start rather than fail per request. Messages contain no key data.
 credentialCodec();
+messagingConfig();
 // Rate-limit store and key configuration; the memory store is refused in production.
 rateLimitSettings();
 
